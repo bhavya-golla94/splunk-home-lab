@@ -15,6 +15,7 @@ A home Security Operations Center (SOC) lab where I built a **Splunk Enterprise 
 | Index | `windows` |
 
 splunkhomepage
+
 ![splunk-home](screenshots/01-splunk-home.png)
 
 ---
@@ -47,7 +48,8 @@ sudo ufw allow 8000/tcp
 sudo ufw allow 9997/tcp
 sudo ufw enable
 ```
-Splunk Running
+Splunk Running page
+
 ![ubuntu-splunk-status](screenshots/02-ubuntu-splunk-status.png)
 
 ### 3. Splunk configuration
@@ -56,7 +58,11 @@ Splunk Running
 - Installed the **Splunk Add-on for Microsoft Windows** to parse Windows events into fields.
 
 Receving port-9997
-![receiving-9997](screenshots/03-receiving-9997.png)
+
+![receving-9997](screenshots/03-receving-9997.png)
+
+Indexes
+
 ![indexes](screenshots/04-indexes.png)
 
 ### 4. Universal Forwarder on the Windows laptop
@@ -83,6 +89,7 @@ disabled = 0
 index=windows | stats count by host, source
 ```
 Forwarder-Data
+
 ![forwarder-data](screenshots/05-forwarder-data.png)
 
 ---
@@ -98,6 +105,7 @@ index=windows source="WinEventLog:Security" EventCode=4625
 **Test:** Locked the screen and entered a wrong password several times.
 
 Failed-logins
+
 ![failed-logins](screenshots/06-failed-logins.png)
 
 ### 2. Successful and privileged logons (Event IDs 4624, 4672)
@@ -106,6 +114,7 @@ index=windows source="WinEventLog:Security" EventCode IN (4624, 4672)
 | stats count by EventCode, Account_Name
 ```
 4672 ("special privileges assigned") appears alongside 4624 when an admin-level account logs on, which makes it useful for tracking privileged access.
+![privileged-logons](screenshots/14-privileged-logons.png)
 
 ### 3. User account created, added to Administrators, deleted (Event IDs 4720, 4732, 4726)
 ```spl
@@ -121,6 +130,7 @@ net user testuser /delete
 This simulates an attacker creating a backdoor admin account (persistence).
 
 User Creation
+
 ![user-creation](screenshots/07-user-creation.png)
 
 ### 4. Security log cleared (Event ID 1102)
@@ -157,6 +167,7 @@ Attackers often clear logs to hide their activity.
 | VM kernel showed `soft lockup` warnings | The host paused the VM (laptop sleep) | Shut down the VM cleanly before closing the laptop |
 
  Troubleshooting
+ 
 ![index-error](screenshots/08-index-error.png)
 *Splunk's internal log showing Windows events being dropped because the `windows` index did not exist on the indexer, which was the root cause of the missing data.*
 
