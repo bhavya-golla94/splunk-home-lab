@@ -2,14 +2,6 @@
 
 A home Security Operations Center (SOC) lab where I built a **Splunk Enterprise server on an Ubuntu virtual machine running in Oracle VirtualBox** and used the **Splunk Universal Forwarder** to send Windows Event Logs from my laptop to it. I then wrote SPL searches to detect security events such as failed logins, privileged logons and unauthorized account creation.
 
----
-
-## Lab architecture
-
-flowchart LR
-    A["Windows 11 laptop<br/>Splunk Universal Forwarder<br/>192.168.56.1"] -- "Security / System / Application logs<br/>TCP 9997" --> B["Ubuntu Server VM<br/>Splunk Enterprise<br/>192.168.56.10"]
-    C["Browser on laptop"] -- "Splunk Web<br/>TCP 8000" --> B
-
 | Component | Details |
 |---|---|
 | Hypervisor | Oracle VirtualBox |
