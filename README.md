@@ -14,6 +14,7 @@ A home Security Operations Center (SOC) lab where I built a **Splunk Enterprise 
 | Ports | 22 (SSH), 8000 (Splunk Web), 9997 (forwarder receiving) |
 | Index | `windows` |
 
+splunkhomepage
 ![splunk-home](screenshots/01-splunk-home.png)
 
 ---
@@ -46,7 +47,7 @@ sudo ufw allow 8000/tcp
 sudo ufw allow 9997/tcp
 sudo ufw enable
 ```
-
+Splunk Running
 ![ubuntu-splunk-status](screenshots/02-ubuntu-splunk-status.png)
 
 ### 3. Splunk configuration
@@ -54,7 +55,8 @@ sudo ufw enable
 - **Settings → Indexes:** created the `windows` index.
 - Installed the **Splunk Add-on for Microsoft Windows** to parse Windows events into fields.
 
-![receiving 9997](screenshots/03-receiving-9997.png)
+Receving port-9997
+![receiving-9997](screenshots/03-receiving-9997.png)
 ![indexes](screenshots/04-indexes.png)
 
 ### 4. Universal Forwarder on the Windows laptop
@@ -80,6 +82,7 @@ disabled = 0
 ```spl
 index=windows | stats count by host, source
 ```
+Forwarder-Data
 ![forwarder-data](screenshots/05-forwarder-data.png)
 
 ---
@@ -94,6 +97,7 @@ index=windows source="WinEventLog:Security" EventCode=4625
 ```
 **Test:** Locked the screen and entered a wrong password several times.
 
+Failed-logins
 ![failed-logins](screenshots/06-failed-logins.png)
 
 ### 2. Successful and privileged logons (Event IDs 4624, 4672)
@@ -116,6 +120,7 @@ net user testuser /delete
 ```
 This simulates an attacker creating a backdoor admin account (persistence).
 
+User Creation
 ![user-creation](screenshots/07-user-creation.png)
 
 ### 4. Security log cleared (Event ID 1102)
@@ -151,6 +156,7 @@ Attackers often clear logs to hide their activity.
 | Security warning: empty `allowedDomainList` | No restriction on where Splunk can email search results | Restricted email alert domains to prevent data being emailed to unauthorized domains |
 | VM kernel showed `soft lockup` warnings | The host paused the VM (laptop sleep) | Shut down the VM cleanly before closing the laptop |
 
+ Troubleshooting
 ![index-error](screenshots/08-index-error.png)
 *Splunk's internal log showing Windows events being dropped because the `windows` index did not exist on the indexer, which was the root cause of the missing data.*
 
