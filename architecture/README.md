@@ -1,1 +1,0 @@
-Lab architecture diagram
