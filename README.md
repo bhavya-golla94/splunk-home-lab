@@ -152,6 +152,7 @@ Attackers often clear logs to hide their activity.
 | VM kernel showed `soft lockup` warnings | The host paused the VM (laptop sleep) | Shut down the VM cleanly before closing the laptop |
 
 ![Troubleshooting](screenshots/08-index-error.png)
+*Splunk's internal log showing Windows events being dropped because the `windows` index did not exist on the indexer, which was the root cause of the missing data.*
 
 ---
 
