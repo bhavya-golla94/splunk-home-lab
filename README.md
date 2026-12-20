@@ -14,7 +14,7 @@ A home Security Operations Center (SOC) lab where I built a **Splunk Enterprise 
 | Ports | 22 (SSH), 8000 (Splunk Web), 9997 (forwarder receiving) |
 | Index | `windows` |
 
-![Splunk home](screenshots/01-splunk-home.png)
+![splunk-home](screenshots/01-splunk-home.png)
 
 ---
 
@@ -47,15 +47,15 @@ sudo ufw allow 9997/tcp
 sudo ufw enable
 ```
 
-![Splunk running](screenshots/02-ubuntu-splunk-status.png)
+![ubuntu-splunk-status](screenshots/02-ubuntu-splunk-status.png)
 
 ### 3. Splunk configuration
 - **Settings → Forwarding and receiving → Configure receiving:** enabled port **9997**.
 - **Settings → Indexes:** created the `windows` index.
 - Installed the **Splunk Add-on for Microsoft Windows** to parse Windows events into fields.
 
-![Receiving port](screenshots/03-receiving-9997.png)
-![Indexes](screenshots/04-indexes.png)
+![receiving 9997](screenshots/03-receiving-9997.png)
+![indexes](screenshots/04-indexes.png)
 
 ### 4. Universal Forwarder on the Windows laptop
 - Installed the Universal Forwarder and pointed it to the receiving indexer `192.168.56.10:9997`.
@@ -80,7 +80,7 @@ disabled = 0
 ```spl
 index=windows | stats count by host, source
 ```
-![Forwarder data](screenshots/05-forwarder-data.png)
+![forwarder-data](screenshots/05-forwarder-data.png)
 
 ---
 
@@ -94,7 +94,7 @@ index=windows source="WinEventLog:Security" EventCode=4625
 ```
 **Test:** Locked the screen and entered a wrong password several times.
 
-![Failed logins](screenshots/06-failed-logins.png)
+![failed-logins](screenshots/06-failed-logins.png)
 
 ### 2. Successful and privileged logons (Event IDs 4624, 4672)
 ```spl
@@ -116,7 +116,7 @@ net user testuser /delete
 ```
 This simulates an attacker creating a backdoor admin account (persistence).
 
-![User creation](screenshots/07-user-creation.png)
+![user-creation](screenshots/07-user-creation.png)
 
 ### 4. Security log cleared (Event ID 1102)
 ```spl
@@ -151,7 +151,7 @@ Attackers often clear logs to hide their activity.
 | Security warning: empty `allowedDomainList` | No restriction on where Splunk can email search results | Restricted email alert domains to prevent data being emailed to unauthorized domains |
 | VM kernel showed `soft lockup` warnings | The host paused the VM (laptop sleep) | Shut down the VM cleanly before closing the laptop |
 
-![Troubleshooting](screenshots/08-index-error.png)
+![index-error](screenshots/08-index-error.png)
 *Splunk's internal log showing Windows events being dropped because the `windows` index did not exist on the indexer, which was the root cause of the missing data.*
 
 ---
