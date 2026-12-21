@@ -150,7 +150,20 @@ Attackers often clear logs to hide their activity.
 | 4732 | Member added to a security-enabled local group |
 | 1102 | Security audit log cleared |
 
----
+## SOC dashboard
+
+A Splunk **Dashboard Studio** dashboard that summarises Windows security activity from the lab:
+
+| Panel | Type | What it shows |
+|---|---|---|
+| Total security events (24h) | Single value | Volume of Security log events |
+| Failed logins (4625) | Single value | Count of failed logons, highlighted in red |
+| Failed logins over time | Line chart | When failed logons happen (spikes = possible brute force) |
+| Top accounts with failed logins | Bar chart | Which accounts are being targeted |
+| Account changes (4720 / 4732 / 4726) | Table | User creation, admin group changes and deletion |
+| Events by log source | Pie chart | Split between Security, System and Application logs |
+
+![soc-dashboard](screenshots/15-soc-dashboard.png)
 
 ## Problems I solved
 
